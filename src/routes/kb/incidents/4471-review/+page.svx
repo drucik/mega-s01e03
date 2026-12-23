@@ -4,7 +4,7 @@ title: '#4471 · Distinguishing parser errors from misleading date hints'
 owner: support desk
 status: reviewed
 reviewed: 2026-12-23
-signature: 'Codex-S01E03-4471'
+signature: 'v1.eyJzdWIiOiIzMDMxIiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTgwMzYxODIsImV4cCI6MTc5ODEyMjU4Mn0.XU6-EqP1pNwNyyePmDWHgcg-_EdNHcq5sgGA9CsGvLg'
 ---
 
 <script>
