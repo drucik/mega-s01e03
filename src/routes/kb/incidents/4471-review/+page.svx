@@ -1,0 +1,31 @@
+---
+layout: runbook
+title: '#4471 · Distinguishing parser errors from misleading date hints'
+owner: support desk
+status: reviewed
+reviewed: 2026-12-23
+signature: 'Codex-S01E03-4471'
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+The [incident report](/kb/incidents/4471) describes a single parser fix. That fix leaves a separate problem on booking-v3. Check the tenant’s locale, form version and report channel before merging a new report. Browser tags can disagree with the tenant’s settings.
+
+<CauseTable ticket={4471} />
+
+## [Shared parser](https://github.com/drucik/mega-s01e03/issues/1)
+
+A day-first customer enters 07/04 for 7 April. The shared parser reads 4 July. Check the saved date against the original input. Use the tenant’s date order before saving, and test that month-first tenants still get 4 July.
+
+## [Booking-v3 hint](https://github.com/drucik/mega-s01e03/issues/2)
+
+For a day-first tenant, the form asks for MM/DD/YYYY but reads the value day first. Following the hint for 6 January gives 01/06, which the form reads as 1 June. Show the order the form accepts and test the hint and saved date together.
+
+## Review before closing
+
+The desk flags reports that describe a one-day shift. They remain in the parser count by tenant. Compare the original event, invite and displayed date in each time zone before marking those reports fixed. A month/day swap alone does not explain that symptom.
+
+<RenderStamp {signature} />
