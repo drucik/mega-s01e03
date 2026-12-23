@@ -12,7 +12,7 @@ signature: 'Codex-S01E03-4471'
   import RenderStamp from '#lib/kb/RenderStamp.svelte';
 </script>
 
-The [incident report](/kb/incidents/4471) describes a single parser fix. That fix leaves a separate problem on booking-v3. Check the tenant’s locale, form version and report channel before merging a new report. Browser tags can disagree with the tenant’s settings.
+The [incident report](/kb/incidents/4471) describes a single parser fix. On 5 October, engineering closed #4471. The parser was fixed for EU locales. Engineering retired booking-v3 and closed the hint issue as won't fix. Check the tenant’s locale, form version and report channel before merging a new report. Browser tags can disagree with the tenant’s settings.
 
 <CauseTable ticket={4471} />
 
@@ -24,7 +24,7 @@ A day-first customer enters 07/04 for 7 April. The shared parser reads 4 July. C
 
 For a day-first tenant, the form asks for MM/DD/YYYY but reads the value day first. Following the hint for 6 January gives 01/06, which the form reads as 1 June. Show the order the form accepts and test the hint and saved date together.
 
-## Review before closing
+## Review one-day shifts
 
 The desk flags reports that describe a one-day shift. They remain in the parser count by tenant. Compare the original event, invite and displayed date in each time zone before marking those reports fixed. A month/day swap alone does not explain that symptom.
 
